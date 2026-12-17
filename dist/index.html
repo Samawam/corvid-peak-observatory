@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corvid Peak Observatory — Field Tales in Plates</title>
+<meta name="description" content="Corvid Peak Observatory keeps a ledger of small observations. Once a season the ledger is read aloud as pictures: field tales told in plates.">
+<meta name="theme-color" content="#0a0e18">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the plate archive</a>
+
+<header class="masthead">
+  <div class="masthead__sky" aria-hidden="true"></div>
+  <div class="masthead__inner">
+    <p class="masthead__eyebrow">Corvid Peak &middot; 2,412 m &middot; est. 1897</p>
+    <h1 class="masthead__title">Corvid Peak<br>Observatory</h1>
+    <p class="masthead__lede">The dome keeps a ledger of small observations. Once a season the ledger is read aloud as pictures &mdash; field tales told in plates, carried down the mountain by whoever is willing.</p>
+    <p class="masthead__strip">Seeing 7/10 &middot; Moon waning crescent &middot; Dome open &middot; Courier on the high path</p>
+    <nav class="masthead__nav" aria-label="Site">
+      <a href="./" data-nav="index">The plate archive</a>
+      <a href="?studio" data-nav="studio">The studio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section id="view-index" class="view" aria-labelledby="index-heading">
+    <div class="band">
+      <p class="band__label">Catalogue</p>
+      <h2 id="index-heading" class="band__title">The plate archive</h2>
+      <p class="band__note" id="index-note"></p>
+      <div id="index-grid" class="tales" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="view-story" class="view" hidden aria-labelledby="story-title">
+    <div class="band band--narrow">
+      <p class="band__label"><a href="./" class="backlink" data-nav="index">&larr; Back to the archive</a></p>
+      <p class="tale__catalogue" id="story-catalogue"></p>
+      <h2 id="story-title" class="tale__title"></h2>
+      <p class="tale__synopsis" id="story-synopsis"></p>
+      <p class="tale__meta" id="story-meta"></p>
+    </div>
+    <div class="plates" id="story-plates"></div>
+    <div class="band band--narrow">
+      <nav class="tale-nav" id="story-nav" aria-label="Other tales"></nav>
+    </div>
+  </section>
+
+  <section id="view-studio" class="view" hidden aria-labelledby="studio-heading">
+    <div class="band band--narrow">
+      <p class="band__label">Keeper&rsquo;s room</p>
+      <h2 id="studio-heading" class="band__title">The studio</h2>
+      <p class="band__note">Where new tales are bound: a title, a synopsis, and the plates in the order they should be read. Tales stay private to you until you publish them to the archive.</p>
+      <div id="studio-gate" hidden>
+        <p class="notice">The studio opens for the observatory&rsquo;s keeper. Sign in with your Qoder account to bind a new tale.</p>
+        <button type="button" class="btn btn--primary" id="studio-signin">Sign in to open the studio</button>
+      </div>
+      <div id="studio-offline" hidden>
+        <p class="notice">The studio&rsquo;s service is not reachable from this preview. Your plates are kept and published from the live site; this local view shows the archive only.</p>
+      </div>
+      <div id="studio-body" hidden>
+        <form id="tale-form" class="form">
+          <h3 class="form__title">Bind a new tale</h3>
+          <label class="field">
+            <span class="field__label">Title</span>
+            <input name="title" class="field__input" maxlength="120" required autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field__label">Synopsis</span>
+            <textarea name="synopsis" class="field__input field__input--area" rows="3" maxlength="600" required></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary" id="tale-create">Bind the tale</button>
+          <p class="form__status" id="tale-form-status" role="status"></p>
+        </form>
+        <h3 class="form__title">Your tales</h3>
+        <div id="studio-list"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <p>Corvid Peak Observatory &mdash; a fictional station on a real mountain of paper. Plates are carried down by hand.</p>
+  <p class="colophon__fine">The archive is read by anyone who finds the path. The studio is for the keeper.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
